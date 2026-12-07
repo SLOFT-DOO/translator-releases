@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Install & update | Translation app docs">
+<meta property="og:description" content="The app comes as a disk image. You drag it into Applications once, and after that it keeps itself up to date.">
+<meta property="og:image" content="../img/list.webp">
+<title>Install & update | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The app comes as a disk image. You drag it into Applications once, and after that it keeps itself up to date.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">Install & update <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html">Overview</a></li><li><a href="install.html" aria-current="page">Install & update</a></li><li><a href="connect.html">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html">Drafts from Claude</a></li><li><a href="review.html">Review texts</a></li><li><a href="upload.html">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html">Set up a repository</a></li><li><a href="formats.html">File formats</a></li><li><a href="statuses.html">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>Install & update</h1><p>The app comes as a disk image. You drag it into Applications once, and after that it keeps itself up to date.</p></header>
+<div class="note">
+  <b>Requirements</b><span>macOS 13 Ventura or later, on a Mac with Apple silicon or Intel.</span>
+</div>
+<h2>Install the app</h2>
+<ol class="tut">
+  <li>
+    <b>Download the disk image for your Mac</b>
+    <p>
+      On a Mac with Apple silicon (M1 or newer), get
+      <a href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/Translation-app-arm64.dmg">Translation-app-arm64.dmg</a>. On an Intel Mac, get
+      <a href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/Translation-app-x64.dmg">Translation-app-x64.dmg</a>. To see which one you have, open
+      <b>Apple menu ▸ About This Mac</b> and look at <b>Chip</b> or <b>Processor</b>. Older versions
+      are on the <a href="https://github.com/SLOFT-DOO/translator-releases/releases">releases page</a>.
+    </p>
+  </li>
+  <li>
+    <b>Drag the app onto Applications</b>
+    <p>
+      Double-click the <code>.dmg</code> file in Downloads and drop «Translation app» on the
+      Applications folder. If an older copy is there, choose <b>Replace</b>. Your work and your
+      GitHub sign-in are kept.
+    </p>
+  </li>
+  <li>
+    <b>Eject the disk image</b>
+    <p>
+      In Finder's sidebar, click the eject button next to it. You can delete the
+      <code>.dmg</code> file afterwards.
+    </p>
+  </li>
+  <li>
+    <b>Open the app the first time</b>
+    <p>
+      Open it from Applications once. macOS blocks it. Then open
+      <b>System Settings ▸ Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b> next
+      to the message about «Translation app». After that, open it as usual.
+    </p>
+  </li>
+</ol>
+<div class="note warn">
+  <b>Why «Open Anyway»?</b
+  ><span
+    >The app is not signed with an Apple Developer ID yet, so macOS cannot check who made it. «Open
+    Anyway» tells macOS you trust it. You do this only once.</span
+  >
+</div>
+<h2>Updates</h2>
+<p>
+  The app checks for a new version when it opens and once a day. When there is one, it shows what is
+  new and three buttons:
+</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Button</th>
+        <th>What happens</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Install and restart</td>
+        <td>
+          Downloads the new version for your Mac, checks its signature, replaces the app and opens
+          it again. Your work that is not uploaded stays.
+        </td>
+      </tr>
+      <tr>
+        <td>Later</td>
+        <td>Nothing now. The app asks again at the next check.</td>
+      </tr>
+      <tr>
+        <td>Skip this version</td>
+        <td>The app does not ask about this version again, only about newer ones.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>To check right away, choose <b>Translation app ▸ Check for Updates…</b>.</p>
+<p>
+  Every update is signed with the app's private key. The app installs an update only when the
+  signature, the size and the SHA-256 of the download match. A changed or broken download is
+  refused.
+</p>
+<div class="note">
+  <b>The app cannot update itself?</b
+  ><span
+    >It must run from the Applications folder, not from the disk image or Downloads. Move it to
+    Applications, open it from there, and check again.</span
+  >
+</div>
+<h2>Uninstall</h2>
+<ol>
+  <li>Quit the app and drag it from Applications to the Bin.</li>
+  <li>
+    To remove your settings and your work that is not uploaded, delete
+    <code>~/Library/Application Support/Translation app</code>.
+  </li>
+  <li>
+    The GitHub token is encrypted with a key in the Keychain. Open <b>Keychain Access</b>, search
+    for <code>Translation app</code>, and delete the entries.
+  </li>
+</ol>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="index.html"><span>Previous</span>Overview</a><a class="next" href="connect.html"><span>Next</span>Connect to GitHub</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

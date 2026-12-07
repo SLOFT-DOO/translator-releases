@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Translation app for Mac">
+<meta property="og:description" content="The Translation app is a Mac app for the people who review the translations of your app. Claude drafts, a person approves each text, and every upload is a signed pull request in your own GitHub repository.">
+<meta property="og:image" content="img/list.webp">
+<title>Translation app for Mac</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The Translation app is a Mac app for the people who review the translations of your app. Claude drafts, a person approves each text, and every upload is a signed pull request in your own GitHub repository.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="index.html#features" class="hide-sm">Features</a>
+    <a href="docs/index.html">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="docs/install.html">Download</a>
+  </nav>
+</div></header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <h1><span>Claude drafts.</span> <span>A person approves.</span></h1>
+      <div class="hero-grid">
+        <div>
+          <p class="lede">
+            A Mac app for the people who review your app's translations. Claude writes drafts from
+            your glossary and code. A reviewer fixes and approves each text. GitHub keeps the files
+            and who approved what.
+          </p>
+          <div class="ctas">
+            <a class="btn primary" href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/Translation-app-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg> Download for Mac</a>
+            <a class="btn ghost" href="docs/install.html">Read the tutorial</a>
+          </div>
+          <p class="meta">
+            Version 0.4.0. Needs macOS 13 Ventura or later. The button gets the Apple silicon
+            version; on an Intel Mac, <a href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/Translation-app-x64.dmg">get the Intel version</a>.
+          </p>
+        </div>
+
+        <div>
+          <div class="demo" data-demo>
+            <div class="demo-bar">
+              <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span
+              ><span class="demo-title">Spanish<small>your-org/web-app · develop</small></span>
+            </div>
+            <table class="demo-list">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Spanish</th>
+                  <th class="st">Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="demo-editor">
+              <span class="label">English</span>
+              <span class="source" data-source></span>
+              <div class="draft">
+                <span><span class="label">Claude's draft</span><br /><span data-draft></span></span>
+                <button type="button" class="small" data-act="use">Use it</button>
+              </div>
+              <textarea
+                aria-label="Spanish translation"
+                placeholder="Write the Spanish text"
+              ></textarea>
+              <span class="problem" aria-live="polite"></span>
+              <div class="actions">
+                <button type="button" class="small main" data-act="approve">
+                  Approve and next
+                </button>
+              </div>
+            </div>
+            <div class="demo-review" aria-live="polite"></div>
+            <div class="demo-status">
+              <span class="count"></span
+              ><button type="button" class="main" data-act="upload">Upload</button>
+            </div>
+          </div>
+          <p class="demo-hint">
+            <span>Click a text, take Claude's draft and approve it. Then upload.</span
+            ><button type="button" data-act="reset">Reset example</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band panel">
+    <div class="wrap">
+      <figure class="wide-shot" style="margin: 0">
+        <div class="shot">
+          <img
+            src="img/list.webp"
+            width="2080"
+            height="1320"
+            alt="The list of Spanish texts with status chips: Approved, Draft, Flagged and New. A blue bar says Claude drafted 3 texts."
+          />
+        </div>
+        <figcaption>
+          The Spanish texts of a web app. The chips above the list count each status. The blue bar
+          says Claude saved three drafts; they wait until a person looks at each one.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="roles">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Three roles, one repository.</h2>
+        <p>
+          Nothing leaves your GitHub repository. There is no translation service in the middle, and
+          no robot account writes the translations back.
+        </p>
+      </div>
+      <div class="roles-wrap">
+        <table class="roles">
+          <thead>
+            <tr>
+              <th>Who</th>
+              <th>Does</th>
+              <th class="opt">Never</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Claude</td>
+              <td>
+                Reads the texts, the glossary, the style guide and the code where a text is used.
+                Saves drafts.
+              </td>
+              <td class="opt">Approves a text.</td>
+            </tr>
+            <tr>
+              <td>Reviewer</td>
+              <td>Fixes, approves or flags each text in the Mac app, then uploads the work.</td>
+              <td class="opt">Shares a token or changes the source file.</td>
+            </tr>
+            <tr>
+              <td>GitHub</td>
+              <td>
+                Keeps the files, the status of every text and the history. A check runs on every
+                upload.
+              </td>
+              <td class="opt">Sees a change that is not a signed commit by a real person.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="docs/index.html">How it works</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <div class="wrap">
+      <div class="feature">
+        <div class="text">
+          <h3>Drafts that know your product</h3>
+          <p>
+            Add the app to Claude Desktop with one button. Claude then reads the glossary, the style
+            guide of the language and the code where each text is used, and saves drafts. They
+            appear in the app at once.
+          </p>
+          <p><a href="docs/claude.html">Drafts from Claude</a></p>
+        </div>
+        <pre><code><span class="c"># Ask Claude Desktop</span>
+Draft Spanish for the new texts.
+Where is the text «Missed Clock-in» used?
+Check the flagged texts against the glossary.
+
+<span class="c"># Tools it gets</span>
+<span class="f">list_texts</span>  <span class="f">get_text</span>  <span class="f">where_is_text_used</span>  <span class="f">read_code</span>
+<span class="f">read_glossary</span>  <span class="f">read_style_guide</span>  <span class="f">search_translations</span>
+<span class="f">check_translation</span>  <span class="f">save_drafts</span>  <span class="f">open_pull_request</span>
+<span class="c"># No tool approves. That stays with a person.</span></code></pre>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Every text checked before it is approved</h3>
+          <p>
+            The app checks placeholders such as <code>{$NAME}</code>, plural and select options,
+            glossary words and length. It does not approve a text with an error. <kbd>⌘</kbd
+            ><kbd>↵</kbd> approves and opens the next text.
+          </p>
+          <p><a href="docs/review.html">Review texts</a></p>
+        </div>
+        <figure class="shot">
+          <img
+            src="img/editor.webp"
+            width="2080"
+            height="1320"
+            alt="The editor beside the list: the English text, a glossary term, Claude's draft and the approve buttons"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>One upload, one signed pull request</h3>
+          <p>
+            «Upload» sends your work as one commit on a new branch, signed by GitHub in your name,
+            with a pull request. A check on the pull request makes sure it changes only that
+            language.
+          </p>
+          <p><a href="docs/upload.html">Upload your work</a></p>
+        </div>
+        <figure class="shot">
+          <img
+            src="img/upload.webp"
+            width="2080"
+            height="880"
+            alt="The dialog Upload 2 texts to GitHub, with the list of texts and the Upload button"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>A glossary the whole team uses</h3>
+          <p>
+            Terms, the translation to use and the words never to use. Claude follows it, the checks
+            enforce it, and reviewers search and change it in the app.
+          </p>
+          <p><a href="docs/glossary.html">The glossary</a></p>
+        </div>
+        <figure class="shot">
+          <img
+            src="img/glossary.webp"
+            width="2080"
+            height="1320"
+            alt="The glossary screen with a list of terms and the term Clock in open for editing"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Who approved what, in git</h3>
+          <p>
+            A status file next to each translation says who approved, drafted or flagged every text.
+            An approval belongs to one exact pair of texts: if either changes, the text shows as
+            <span class="chip changed">Changed</span> again.
+          </p>
+          <p><a href="docs/statuses.html">Statuses &amp; history</a></p>
+        </div>
+        <pre><code><span class="c">// locale/es.status.json</span>
+{
+  <span class="f">"version"</span>: <span class="n">1</span>,
+  <span class="f">"language"</span>: <span class="s">"es"</span>,
+  <span class="f">"texts"</span>: {
+    <span class="s">"10"</span>: { <span class="f">"status"</span>: <span class="s">"approved"</span>, <span class="f">"fingerprint"</span>: <span class="s">"9f2c41d07a6be385"</span>, <span class="f">"by"</span>: <span class="s">"ana"</span> },
+    <span class="s">"30"</span>: { <span class="f">"status"</span>: <span class="s">"flagged"</span>, <span class="f">"by"</span>: <span class="s">"ana"</span>, <span class="f">"note"</span>: <span class="s">"Too long for the button"</span> }
+  }
+}</code></pre>
+      </div>
+
+      <div class="feature">
+        <div class="text">
+          <h3>Your files, as they are</h3>
+          <p>
+            Angular JSON, flat or nested JSON, XLIFF, gettext, Android and Apple strings. The app
+            changes only the texts a reviewer uploads; the rest of the file stays byte for byte. A
+            developer describes the project once, in <code>translation-app.json</code>.
+          </p>
+          <p><a href="docs/set-up.html">Set up a repository</a></p>
+        </div>
+        <pre><code><span class="c">// translation-app.json</span>
+{
+  <span class="f">"branch"</span>: <span class="s">"develop"</span>,
+  <span class="f">"format"</span>: <span class="s">"angular-json"</span>,
+  <span class="f">"source"</span>: { <span class="f">"code"</span>: <span class="s">"en"</span>, <span class="f">"file"</span>: <span class="s">"locale/en.json"</span> },
+  <span class="f">"languages"</span>: [
+    { <span class="f">"code"</span>: <span class="s">"es"</span>, <span class="f">"name"</span>: <span class="s">"Spanish"</span>, <span class="f">"file"</span>: <span class="s">"locale/es.json"</span> }
+  ],
+  <span class="f">"glossary"</span>: <span class="s">"locale/glossary.csv"</span>
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="band panel" id="install">
+    <div class="wrap install-grid">
+      <div>
+        <h2>Install it once. Updates come to you.</h2>
+        <ol>
+          <li>
+            <b>Download the app for your Mac</b>
+            <p>Apple silicon (M1 or newer) or Intel. Needs macOS 13 Ventura or later.</p>
+          </li>
+          <li>
+            <b>Drag it onto Applications</b>
+            <p>Open the disk image and drop «Translation app» on the Applications folder.</p>
+          </li>
+          <li>
+            <b>The first time, click «Open Anyway»</b>
+            <p>
+              In System Settings ▸ Privacy &amp; Security. Only needed once, until the app is signed
+              with an Apple Developer ID.
+            </p>
+          </li>
+        </ol>
+        <p style="color: var(--muted); margin-bottom: 24px">
+          When a new version is out, the app shows what changed and installs it when you say so.
+        </p>
+        <div class="ctas" style="display: flex; flex-wrap: wrap; gap: 10px">
+          <a class="btn primary" href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/Translation-app-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg> Apple silicon</a>
+          <a class="btn ghost" href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/Translation-app-x64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg> Intel</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img
+          src="img/connect.webp"
+          width="2080"
+          height="720"
+          alt="The first screen of the app: Connect to GitHub, with the steps to make a classic token"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="docs/index.html">Docs</a>
+    <a href="docs/install.html">Install</a>
+    <a href="docs/set-up.html">For developers</a>
+    <a href="docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

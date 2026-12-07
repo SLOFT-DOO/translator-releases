@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Statuses & history | Translation app docs">
+<meta property="og:description" content="Every text has a status. The status of every text is in a status file next to its translation, and git keeps who changed what.">
+<meta property="og:image" content="../img/list.webp">
+<title>Statuses & history | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Every text has a status. The status of every text is in a status file next to its translation, and git keeps who changed what.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">Statuses & history <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html">Overview</a></li><li><a href="install.html">Install & update</a></li><li><a href="connect.html">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html">Drafts from Claude</a></li><li><a href="review.html">Review texts</a></li><li><a href="upload.html">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html">Set up a repository</a></li><li><a href="formats.html">File formats</a></li><li><a href="statuses.html" aria-current="page">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>Statuses & history</h1><p>Every text has a status. The status of every text is in a status file next to its translation, and git keeps who changed what.</p></header>
+<h2>The status of a text</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Status</th>
+        <th>Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="chip new">New</span></td>
+        <td>The source text has no translation yet.</td>
+      </tr>
+      <tr>
+        <td><span class="chip draft">Draft</span></td>
+        <td>There is a translation, but nobody has approved it.</td>
+      </tr>
+      <tr>
+        <td><span class="chip approved">Approved</span></td>
+        <td>
+          A person approved this exact pair of source and translation. Or the app approved Claude's
+          draft by itself, because the reviewer turned it on: then it shows «Not checked».
+        </td>
+      </tr>
+      <tr>
+        <td><span class="chip changed">Changed</span></td>
+        <td>
+          It was approved, but the source or the translation changed since. It needs a new look.
+        </td>
+      </tr>
+      <tr>
+        <td><span class="chip flagged">Flagged</span></td>
+        <td>A person marked a problem, with a note. It stays flagged until someone resolves it.</td>
+      </tr>
+      <tr>
+        <td><span class="chip removed">Removed</span></td>
+        <td>The text is no longer in the source file.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  An approval belongs to one exact pair of texts. The app keeps a short fingerprint of the pair, so
+  any later change, even outside the app, turns the text back to «Changed».
+</p>
+<h2>The status file</h2>
+<p>
+  <code>locale/es.json</code> has <code>locale/es.status.json</code> next to it. Each upload changes
+  it in the same commit as the translation. Commit it like any other file, but do not edit it by
+  hand: the check refuses changes that are not uploads.
+</p>
+<pre><code>{
+  <span class="f">"version"</span>: <span class="n">1</span>,
+  <span class="f">"language"</span>: <span class="s">"es"</span>,
+  <span class="f">"texts"</span>: {
+    <span class="s">"10"</span>: { <span class="f">"status"</span>: <span class="s">"approved"</span>, <span class="f">"fingerprint"</span>: <span class="s">"9f2c41d07a6be385"</span>, <span class="f">"by"</span>: <span class="s">"ana"</span>, <span class="f">"at"</span>: <span class="s">"2026-12-02T10:15:00Z"</span>, <span class="f">"origin"</span>: <span class="s">"person"</span> },
+    <span class="s">"30"</span>: { <span class="f">"status"</span>: <span class="s">"flagged"</span>, <span class="f">"by"</span>: <span class="s">"ana"</span>, <span class="f">"at"</span>: <span class="s">"2026-12-02T10:15:00Z"</span>, <span class="f">"note"</span>: <span class="s">"Too long for the button"</span> }
+  }
+}</code></pre>
+<ul>
+  <li>One line per text, sorted by ID, so git merges two uploads without a conflict.</li>
+  <li>
+    A text with no line has no status yet: it is new when it has no translation, otherwise a draft.
+  </li>
+  <li><code>fingerprint</code> belongs to the source text and the translation together.</li>
+  <li>
+    <code>origin</code> says who wrote the translation: <code>claude</code> or <code>person</code>.
+  </li>
+  <li><code>importedFrom: "crowdin"</code> marks an approval made in Crowdin before the move.</li>
+  <li>The file keeps only the last change of each text. Earlier changes are in its git history.</li>
+</ul>
+<h2>Who changed what</h2>
+<p>
+  Each upload is one commit, with a short title such as <code>Spanish: 2 approved, 1 flagged</code>.
+  GitHub signs it and sets the reviewer's account as its author, so the name cannot be typed in by
+  hand. The app also shows:
+</p>
+<ul>
+  <li>who last approved, flagged or drafted each text, and when;</li>
+  <li>
+    changes made outside the app, for example by a developer in their own pull request, with the
+    name of that person;
+  </li>
+  <li>an export to Excel or CSV, with who and when, and one row per event.</li>
+</ul>
+<div class="note">
+  <b>Why each reviewer has their own token</b
+  ><span
+    >To put a false name into the record, a person would need someone else's GitHub token. That is
+    why each reviewer signs in with their own account, and never shares a token.</span
+  >
+</div>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="formats.html"><span>Previous</span>File formats</a><a class="next" href="troubleshooting.html"><span>Next</span>Troubleshooting</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

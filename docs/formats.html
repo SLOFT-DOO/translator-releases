@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="File formats | Translation app docs">
+<meta property="og:description" content="The app reads and writes the files your app already uses. It changes only the texts a reviewer uploads; the rest of the file stays byte for byte.">
+<meta property="og:image" content="../img/list.webp">
+<title>File formats | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The app reads and writes the files your app already uses. It changes only the texts a reviewer uploads; the rest of the file stays byte for byte.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">File formats <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html">Overview</a></li><li><a href="install.html">Install & update</a></li><li><a href="connect.html">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html">Drafts from Claude</a></li><li><a href="review.html">Review texts</a></li><li><a href="upload.html">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html">Set up a repository</a></li><li><a href="formats.html" aria-current="page">File formats</a></li><li><a href="statuses.html">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>File formats</h1><p>The app reads and writes the files your app already uses. It changes only the texts a reviewer uploads; the rest of the file stays byte for byte.</p></header>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th><code>format</code></th>
+        <th>Files</th>
+        <th>Placeholders the checks keep</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>angular-json</code></td>
+        <td>Angular <code>extract-i18n</code> JSON: <code>{ "locale", "translations" }</code></td>
+        <td><code>{$NAME}</code>, plural and select</td>
+      </tr>
+      <tr>
+        <td><code>json</code></td>
+        <td>Flat or nested JSON (i18next, ngx-translate, vue-i18n, ICU)</td>
+        <td><code>{{x}}</code>, <code>{x}</code>, <code>$t(key)</code>, tags, ICU</td>
+      </tr>
+      <tr>
+        <td><code>xliff</code></td>
+        <td>XLIFF 1.2 and 2 (Angular, Xcode, Symfony and others)</td>
+        <td>Inline elements such as <code>&lt;x id="…"/&gt;</code></td>
+      </tr>
+      <tr>
+        <td><code>gettext</code></td>
+        <td>A <code>.pot</code> template as the source and a <code>.po</code> file per language</td>
+        <td><code>%s</code>, <code>%(name)s</code>, <code>{name}</code></td>
+      </tr>
+      <tr>
+        <td><code>android-xml</code></td>
+        <td><code>res/values/strings.xml</code>: strings and plurals</td>
+        <td><code>%1$s</code>, <code>%d</code>, tags</td>
+      </tr>
+      <tr>
+        <td><code>apple-strings</code></td>
+        <td><code>.strings</code> files in UTF-8</td>
+        <td><code>%@</code>, <code>%1$@</code>, <code>%ld</code></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>A new text goes after the text that comes before it in the source.</p>
+<h2>Good to know</h2>
+<ul>
+  <li>
+    Plurals of Android and gettext show as ICU text, such as
+    <code>{count, plural, one {%d file} other {%d files}}</code>. In gettext the options name the
+    forms of the language, in the order of its <code>Plural-Forms</code>:
+    <code>one, other</code> for two forms, <code>one, few, other</code> for three.
+  </li>
+  <li>
+    The text ID of gettext is its <code>msgid</code>. With a context, it is the context, a separator
+    and the <code>msgid</code>.
+  </li>
+  <li>XLIFF shows inline elements as they are in the file. Keep them in the translation.</li>
+  <li>
+    Android does not allow other files in <code>res/values-*/</code>. Set <code>statusFile</code> to
+    a path outside <code>res/</code>, such as <code>translations/es.status.json</code>.
+  </li>
+</ul>
+<div class="note">
+  <b>Not read yet</b
+  ><span
+    >JSON arrays, Android string arrays, Apple <code>.stringsdict</code> and
+    <code>.xcstrings</code>. i18next plural keys such as <code>_one</code> and
+    <code>_other</code> are separate texts; a key that only the target language needs, such as
+    <code>_few</code>, stays in the file but is not shown.</span
+  >
+</div>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="set-up.html"><span>Previous</span>Set up a repository</a><a class="next" href="statuses.html"><span>Next</span>Statuses & history</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

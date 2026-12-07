@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Translation app documentation | Translation app docs">
+<meta property="og:description" content="The Translation app is a Mac app for reviewing the translations of an app that lives on GitHub. Claude drafts, a person approves, and GitHub keeps the files and the status of every text.">
+<meta property="og:image" content="../img/list.webp">
+<title>Translation app documentation | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The Translation app is a Mac app for reviewing the translations of an app that lives on GitHub. Claude drafts, a person approves, and GitHub keeps the files and the status of every text.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">Overview <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html" aria-current="page">Overview</a></li><li><a href="install.html">Install & update</a></li><li><a href="connect.html">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html">Drafts from Claude</a></li><li><a href="review.html">Review texts</a></li><li><a href="upload.html">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html">Set up a repository</a></li><li><a href="formats.html">File formats</a></li><li><a href="statuses.html">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>Translation app documentation</h1><p>The Translation app is a Mac app for reviewing the translations of an app that lives on GitHub. Claude drafts, a person approves, and GitHub keeps the files and the status of every text.</p></header>
+<p>
+  New here? <a href="install.html">Install the app</a>, then follow the pages in the order of the
+  sidebar. The first time takes about 15 minutes. You need a Mac, Claude Desktop, and a GitHub
+  account that can see the repository with the texts.
+</p>
+<h2>How it works</h2>
+<ol class="tut">
+  <li>
+    <b>The app fetches the texts</b>
+    <p>
+      It reads the source file, the translation files and the merged uploads from the repository
+      every few minutes. It keeps a copy, so it also works offline.
+    </p>
+  </li>
+  <li>
+    <b>Claude drafts</b>
+    <p>
+      In Claude Desktop you ask, for example, «Draft Spanish for the new texts». Claude reads the
+      glossary, the style guide and the code, and saves drafts. They appear in the app.
+    </p>
+  </li>
+  <li>
+    <b>You review</b>
+    <p>
+      You take a draft or write your own text, then approve it or flag a problem. The app checks
+      placeholders, plural and select options, glossary words and length.
+    </p>
+  </li>
+  <li>
+    <b>You upload</b>
+    <p>
+      «Upload» sends your work as one signed commit on a new branch, with a pull request. A check on
+      the pull request makes sure the upload is real and changes only that language.
+    </p>
+  </li>
+  <li>
+    <b>A maintainer merges</b>
+    <p>After the merge, every reviewer sees the new statuses at the next fetch.</p>
+  </li>
+</ol>
+<h2>For reviewers</h2>
+<div class="cards">
+  <a class="card" href="install.html"
+    ><b>Install &amp; update</b><span>Download, first launch, updates, uninstall.</span></a
+  >
+  <a class="card" href="connect.html"
+    ><b>Connect to GitHub</b><span>Make a classic token and pick the repository.</span></a
+  >
+  <a class="card" href="claude.html"
+    ><b>Drafts from Claude</b><span>Add the app to Claude Desktop and ask for drafts.</span></a
+  >
+  <a class="card" href="review.html"
+    ><b>Review texts</b><span>Find texts, use drafts, approve, flag.</span></a
+  >
+  <a class="card" href="upload.html"
+    ><b>Upload your work</b><span>One signed commit and a pull request.</span></a
+  >
+  <a class="card" href="glossary.html"
+    ><b>The glossary</b><span>Look up, add and change terms.</span></a
+  >
+</div>
+<h2>For developers</h2>
+<div class="cards">
+  <a class="card" href="set-up.html"
+    ><b>Set up a repository</b><span>The project file, the upload check, the context file.</span></a
+  >
+  <a class="card" href="formats.html"
+    ><b>File formats</b><span>JSON, XLIFF, gettext, Android and Apple strings.</span></a
+  >
+  <a class="card" href="statuses.html"
+    ><b>Statuses &amp; history</b><span>The status file and who changed what.</span></a
+  >
+  <a class="card" href="troubleshooting.html"
+    ><b>Troubleshooting</b><span>Tokens, Gatekeeper, Claude, fetching.</span></a
+  >
+</div>
+<h2>Rules that never change</h2>
+<ul>
+  <li>The app changes only translation files. It never changes the source file.</li>
+  <li>
+    Claude never approves. It reads, drafts, and can ask the app to open a pull request with its
+    drafts. A person approves, or lets the app approve Claude's drafts, marked «Not checked».
+  </li>
+  <li>An approval is valid only while the source and the translation stay the same.</li>
+  <li>A GitHub token is never written as plain text to a file, a log or git.</li>
+</ul>
+
+<nav class="pager" aria-label="Pages"><a class="next" href="install.html"><span>Next</span>Install & update</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

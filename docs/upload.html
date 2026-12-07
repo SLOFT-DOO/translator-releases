@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Upload your work | Translation app docs">
+<meta property="og:description" content="An upload sends your approvals, flags and edits to GitHub as one signed commit, with a pull request that a maintainer merges.">
+<meta property="og:image" content="../img/list.webp">
+<title>Upload your work | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="An upload sends your approvals, flags and edits to GitHub as one signed commit, with a pull request that a maintainer merges.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">Upload your work <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html">Overview</a></li><li><a href="install.html">Install & update</a></li><li><a href="connect.html">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html">Drafts from Claude</a></li><li><a href="review.html">Review texts</a></li><li><a href="upload.html" aria-current="page">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html">Set up a repository</a></li><li><a href="formats.html">File formats</a></li><li><a href="statuses.html">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>Upload your work</h1><p>An upload sends your approvals, flags and edits to GitHub as one signed commit, with a pull request that a maintainer merges.</p></header>
+<figure>
+  <img
+    src="../img/upload.webp"
+    width="2080"
+    height="880"
+    alt="The dialog Upload 2 texts to GitHub, with what goes up and the Upload button"
+    class="shot"
+  />
+</figure>
+<ol class="tut">
+  <li>
+    <b>Click «Upload»</b>
+    <p>It is at the top right. The number shows how many texts are ready.</p>
+  </li>
+  <li>
+    <b>Check the list and click «Upload»</b>
+    <p>
+      The app makes a branch <code>translations/&lt;language&gt;/&lt;upload ID&gt;</code> with one
+      commit, signed by GitHub in your name, and opens a pull request.
+    </p>
+  </li>
+  <li>
+    <b>Open it on GitHub</b>
+    <p>
+      Click <b>Open on GitHub</b> in the message to see it. Its texts show <b>In pull request</b> in
+      the list. You can keep working: the next upload opens a new pull request.
+    </p>
+  </li>
+</ol>
+<h2>What the commit holds</h2>
+<p>
+  The commit changes two files: the translation of your language and its status file. Its title says
+  what you did, for example <code>Spanish: 2 approved, 1 flagged</code>. Nothing else in the
+  repository changes, and the source file never does.
+</p>
+<h2>After the merge</h2>
+<p>
+  A maintainer reviews the pull request and merges it. After the next fetch, everyone sees the new
+  statuses. The app fetches every few minutes, and <b>Fetch now</b> fetches at once.
+</p>
+<div class="note">
+  <b>The check on the pull request</b
+  ><span
+    >A GitHub workflow checks every upload: the commits must be signed and by the person who opened
+    it, it may change only that language's files, and every approval must match the texts. See
+    <a href="set-up.html">Set up a repository</a>.</span
+  >
+</div>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="review.html"><span>Previous</span>Review texts</a><a class="next" href="glossary.html"><span>Next</span>The glossary</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

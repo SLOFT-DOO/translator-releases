@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Drafts from Claude | Translation app docs">
+<meta property="og:description" content="Add the app to Claude Desktop with one button. Claude then reads the texts, the glossary and the code, and saves drafts that you review.">
+<meta property="og:image" content="../img/list.webp">
+<title>Drafts from Claude | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Add the app to Claude Desktop with one button. Claude then reads the texts, the glossary and the code, and saves drafts that you review.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">Drafts from Claude <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html">Overview</a></li><li><a href="install.html">Install & update</a></li><li><a href="connect.html">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html" aria-current="page">Drafts from Claude</a></li><li><a href="review.html">Review texts</a></li><li><a href="upload.html">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html">Set up a repository</a></li><li><a href="formats.html">File formats</a></li><li><a href="statuses.html">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>Drafts from Claude</h1><p>Add the app to Claude Desktop with one button. Claude then reads the texts, the glossary and the code, and saves drafts that you review.</p></header>
+<h2>Add the app to Claude</h2>
+<figure>
+  <img
+    src="../img/settings.webp"
+    width="2080"
+    height="1320"
+    alt="The Settings panel, with the Add to Claude button at the top"
+    class="shot"
+  />
+</figure>
+<ol class="tut">
+  <li>
+    <b>Click «Settings», then «Add to Claude»</b>
+    <p>Claude Desktop opens and asks to install the extension.</p>
+  </li>
+  <li>
+    <b>Click «Install»</b>
+    <p>
+      Claude Desktop warns that the extension can reach your computer, and that Anthropic did not
+      check its developer. It shows this for every extension that is not in its directory. This
+      extension reads the app's files and the code, and writes only Claude's drafts.
+    </p>
+  </li>
+</ol>
+<p>
+  Does your team keep the glossary as a CSV file? Under <b>Glossary</b>, click <b>Choose…</b> and
+  pick the file. Claude and the checks then use it. See <a href="glossary.html">The glossary</a>.
+</p>
+<h2>Ask for drafts</h2>
+<p>Keep the app open. In Claude Desktop, ask for example:</p>
+<pre><code>Draft Spanish for the new texts.
+Where is the text «Missed Clock-in» used?
+Check the flagged texts against the glossary.
+Open a pull request with your drafts.</code></pre>
+<p>
+  Claude reads the glossary, the style guide and the code where each text is used, and saves drafts.
+  They appear in the app at once.
+</p>
+<figure>
+  <img
+    src="../img/list.webp"
+    width="2080"
+    height="1320"
+    alt="The list of texts. A blue bar at the top says Claude drafted 3 texts."
+    class="shot"
+  />
+  <figcaption>
+    A blue bar says how many drafts Claude made. «Show them» lists them. «Use all» makes them all
+    your own edits. You still approve each one.
+  </figcaption>
+</figure>
+<h2>What Claude can do</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>What it does</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>list_languages</code></td>
+        <td>The source language and the target languages.</td>
+      </tr>
+      <tr>
+        <td><code>list_texts</code></td>
+        <td>Texts with their source, translation, status and problems.</td>
+      </tr>
+      <tr>
+        <td><code>get_text</code></td>
+        <td>One text with its status, flag note, problems and glossary terms.</td>
+      </tr>
+      <tr>
+        <td><code>where_is_text_used</code></td>
+        <td>The files, lines and pages that show a text.</td>
+      </tr>
+      <tr>
+        <td><code>read_code</code></td>
+        <td>Lines of a file of the app code, from the code folder or GitHub.</td>
+      </tr>
+      <tr>
+        <td><code>read_glossary</code></td>
+        <td>The glossary terms, or the terms in one text.</td>
+      </tr>
+      <tr>
+        <td><code>read_style_guide</code></td>
+        <td>The rules for the translation into one language.</td>
+      </tr>
+      <tr>
+        <td><code>search_translations</code></td>
+        <td>How the team already translates some words.</td>
+      </tr>
+      <tr>
+        <td><code>check_translation</code></td>
+        <td>The same checks the app runs before an approval.</td>
+      </tr>
+      <tr>
+        <td><code>save_drafts</code></td>
+        <td>
+          Saves drafts for the reviewer. Never approves: only the app does, when you turn it on.
+        </td>
+      </tr>
+      <tr>
+        <td><code>open_pull_request</code></td>
+        <td>
+          Asks the app to send Claude's drafts to GitHub as a pull request. They stay drafts, unless
+          you turned on automatic approval.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="note">
+  <b>Claude never approves</b
+  ><span
+    >There is no tool that approves a text or uploads your own work. A pull request that Claude asks
+    for holds its drafts as drafts, by Claude. A person still approves them in the app.</span
+  >
+</div>
+<h2>Approve Claude's translations automatically</h2>
+<p>
+  To skip approving each draft, open <b>Settings</b> and turn on
+  <b>Approve Claude's translations automatically</b>. The app then approves each draft that Claude
+  saves from now on, except flagged texts. Upload them yourself, or ask Claude to open a pull
+  request.
+</p>
+<p>
+  These texts show <b>Not checked</b>, and the filter <b>Not checked</b> lists them. To check one,
+  open it and click <b>Approve</b>. It becomes a normal approval at the next upload.
+</p>
+<p>
+  Claude Desktop keeps its own copy of the extension. After an update of the app, click
+  <b>Add to Claude</b> again if Claude shows an old error.
+</p>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="connect.html"><span>Previous</span>Connect to GitHub</a><a class="next" href="review.html"><span>Next</span>Review texts</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

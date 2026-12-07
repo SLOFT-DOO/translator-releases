@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Connect to GitHub | Translation app docs">
+<meta property="og:description" content="The app signs in to GitHub with your own classic token, then you pick the repository with the texts. You do this once.">
+<meta property="og:image" content="../img/list.webp">
+<title>Connect to GitHub | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="The app signs in to GitHub with your own classic token, then you pick the repository with the texts. You do this once.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">Connect to GitHub <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html">Overview</a></li><li><a href="install.html">Install & update</a></li><li><a href="connect.html" aria-current="page">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html">Drafts from Claude</a></li><li><a href="review.html">Review texts</a></li><li><a href="upload.html">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html">Set up a repository</a></li><li><a href="formats.html">File formats</a></li><li><a href="statuses.html">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>Connect to GitHub</h1><p>The app signs in to GitHub with your own classic token, then you pick the repository with the texts. You do this once.</p></header>
+<h2>Make a token and connect</h2>
+<figure>
+  <img
+    src="../img/connect.webp"
+    width="2080"
+    height="720"
+    alt="The Connect to GitHub screen, with the steps to make a classic token and a field for the token"
+    class="shot"
+  />
+</figure>
+<ol class="tut">
+  <li>
+    <b>Click «Make a classic token»</b>
+    <p>
+      GitHub opens with the <code>repo</code> scope already ticked. Choose when the token expires,
+      then click <b>Generate token</b>.
+    </p>
+  </li>
+  <li>
+    <b>Authorize the organization, if GitHub asks</b>
+    <p>
+      If GitHub shows <b>Configure SSO</b> next to the new token, click it and authorize the
+      organization of the repository.
+    </p>
+  </li>
+  <li>
+    <b>Paste the token and click «Connect»</b>
+    <p>The app checks the token with GitHub and keeps it encrypted on your Mac.</p>
+  </li>
+</ol>
+<div class="note warn">
+  <b>Keep the token to yourself</b
+  ><span
+    >Never share it and never paste it into a chat. GitHub signs your uploads with it, so anyone
+    with it could upload in your name.</span
+  >
+</div>
+<p>
+  The app works only with a classic token. A token that starts with <code>github_pat_</code> does
+  not work. When the token expires, make a new one the same way. In <b>Settings</b>, click
+  <b>Disconnect</b>, then connect with the new token.
+</p>
+<h2>Pick the repository</h2>
+<figure>
+  <img
+    src="../img/repository.webp"
+    width="2080"
+    height="700"
+    alt="The Pick the repository screen, with the repository field and the list of branches"
+    class="shot"
+  />
+</figure>
+<ol class="tut">
+  <li>
+    <b>Type the name of the repository</b>
+    <p>Pick it from the suggestions, for example <code>your-org/web-app</code>.</p>
+  </li>
+  <li>
+    <b>Leave «Branch» empty</b>
+    <p>Unless a developer told you a branch. Then type it and pick it too.</p>
+  </li>
+  <li>
+    <b>Click «Open»</b>
+    <p>
+      The app fetches the texts. If the repository has several languages, pick yours at the top left
+      of the window.
+    </p>
+  </li>
+</ol>
+<p>
+  Does the app say the repository has no <code>translation-app.json</code>? A developer must add it
+  first. See <a href="set-up.html">Set up a repository</a>.
+</p>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="install.html"><span>Previous</span>Install & update</a><a class="next" href="claude.html"><span>Next</span>Drafts from Claude</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

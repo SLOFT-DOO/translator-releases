@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Set up a repository | Translation app docs">
+<meta property="og:description" content="A developer describes the project once, in a file in the repository, and adds a check for pull requests. Reviewers then only sign in and pick the repository.">
+<meta property="og:image" content="../img/list.webp">
+<title>Set up a repository | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A developer describes the project once, in a file in the repository, and adds a check for pull requests. Reviewers then only sign in and pick the repository.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">Set up a repository <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html">Overview</a></li><li><a href="install.html">Install & update</a></li><li><a href="connect.html">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html">Drafts from Claude</a></li><li><a href="review.html">Review texts</a></li><li><a href="upload.html">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html" aria-current="page">Set up a repository</a></li><li><a href="formats.html">File formats</a></li><li><a href="statuses.html">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>Set up a repository</h1><p>A developer describes the project once, in a file in the repository, and adds a check for pull requests. Reviewers then only sign in and pick the repository.</p></header>
+<ol class="tut">
+  <li>
+    <b>Add the project file</b>
+    <p>
+      Add <code>translation-app.json</code> at the root of the repository, on the branch
+      translations go to. The app can write it for you: pick the repository in the app, and when it
+      has no project file, the app shows one to copy. For an Angular app it reads the languages and
+      files from <code>angular.json</code>.
+    </p>
+  </li>
+  <li>
+    <b>Add the upload check</b>
+    <p>A GitHub workflow that checks every pull request. See below.</p>
+  </li>
+  <li>
+    <b>Give each reviewer access</b>
+    <p>
+      Each reviewer needs write access to the repository, for the translation files only through
+      pull requests. They install the app, sign in with their own GitHub account and pick the
+      repository. Nothing else to set up.
+    </p>
+  </li>
+</ol>
+<h2>The project file</h2>
+<pre><code>{
+  <span class="f">"branch"</span>: <span class="s">"develop"</span>,
+  <span class="f">"format"</span>: <span class="s">"angular-json"</span>,
+  <span class="f">"source"</span>: { <span class="f">"code"</span>: <span class="s">"en"</span>, <span class="f">"file"</span>: <span class="s">"locale/en.json"</span> },
+  <span class="f">"languages"</span>: [
+    { <span class="f">"code"</span>: <span class="s">"es"</span>, <span class="f">"name"</span>: <span class="s">"Spanish"</span>, <span class="f">"file"</span>: <span class="s">"locale/es.json"</span>, <span class="f">"styleGuide"</span>: <span class="s">"locale/style-guide-es.md"</span> },
+    { <span class="f">"code"</span>: <span class="s">"pt"</span>, <span class="f">"name"</span>: <span class="s">"Portuguese"</span>, <span class="f">"file"</span>: <span class="s">"locale/pt.json"</span> }
+  ],
+  <span class="f">"glossary"</span>: <span class="s">"locale/glossary.csv"</span>,
+  <span class="f">"contextFile"</span>: <span class="s">"locale/context.json"</span>
+}</code></pre>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Field</th>
+        <th>Needed</th>
+        <th>Meaning</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>branch</code></td>
+        <td>no</td>
+        <td>The branch translations go to. Without it: the default branch.</td>
+      </tr>
+      <tr>
+        <td><code>format</code></td>
+        <td>yes</td>
+        <td>The file format. See <a href="formats.html">File formats</a>.</td>
+      </tr>
+      <tr>
+        <td><code>source.code</code></td>
+        <td>yes</td>
+        <td>The language of the source texts, such as <code>en</code>.</td>
+      </tr>
+      <tr>
+        <td><code>source.file</code></td>
+        <td>yes</td>
+        <td>The source file. The app never changes it.</td>
+      </tr>
+      <tr>
+        <td><code>languages[].code</code></td>
+        <td>yes</td>
+        <td>The language code, such as <code>es</code> or <code>pt-BR</code>.</td>
+      </tr>
+      <tr>
+        <td><code>languages[].name</code></td>
+        <td>yes</td>
+        <td>The name reviewers see, such as <code>Spanish</code>.</td>
+      </tr>
+      <tr>
+        <td><code>languages[].file</code></td>
+        <td>yes</td>
+        <td>The translation file. If it does not exist yet, the first upload makes it.</td>
+      </tr>
+      <tr>
+        <td><code>languages[].styleGuide</code></td>
+        <td>no</td>
+        <td>A text or Markdown file with rules for this language. Claude reads it.</td>
+      </tr>
+      <tr>
+        <td><code>languages[].statusFile</code></td>
+        <td>no</td>
+        <td>
+          Where the status of each text is kept. See
+          <a href="statuses.html">Statuses &amp; history</a>.
+        </td>
+      </tr>
+      <tr>
+        <td><code>glossary</code></td>
+        <td>no</td>
+        <td>A glossary CSV for all languages. See <a href="glossary.html">The glossary</a>.</td>
+      </tr>
+      <tr>
+        <td><code>contextFile</code></td>
+        <td>no</td>
+        <td>Where each text is used in the code. See below.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  All paths are inside the repository. The app reads the project file from the default branch first.
+  If it names another branch, the app reads everything from that branch. The name is not
+  <code>translation.json</code>, because i18next and other libraries use that name for the texts
+  themselves.
+</p>
+<h2>The upload check</h2>
+<p>
+  A workflow checks every pull request into the branch translations go to. It reads
+  <code>translation-app.json</code> from the target branch.
+</p>
+<ul>
+  <li>
+    An upload fails when it changes another file than the translation and the status file of its
+    language, when a commit is not verified or not made by the person who opened the pull request,
+    when a new line in the status file names another person or a text that is not in the source, or
+    when an approval does not match the texts.
+  </li>
+  <li>Any other pull request fails when it changes a status file.</li>
+</ul>
+<ol class="tut">
+  <li>
+    <b>Download the two files</b>
+    <p>
+      From the <a href="https://github.com/SLOFT-DOO/translator-releases/releases/latest">newest release</a>:
+      <a href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/translation-check.yml">translation-check.yml</a> and
+      <a href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/translation-check.mjs">translation-check.mjs</a>.
+    </p>
+  </li>
+  <li>
+    <b>Put them in the repository</b>
+    <p>
+      <code>translation-check.yml</code> goes to <code>.github/workflows/</code>, and
+      <code>translation-check.mjs</code> to <code>.github/translation-check/</code>. In the
+      workflow, set <code>branches</code> to the branch translations go to. Merge this into that
+      branch.
+    </p>
+  </li>
+  <li>
+    <b>Make the check required</b>
+    <p>In the branch rules, make the check <b>Translation check / check</b> required.</p>
+  </li>
+</ol>
+<p>
+  The workflow runs the copy on the target branch, never code from the pull request. When a new
+  release changes the check, download and copy the file again.
+</p>
+<h2>The context file (optional)</h2>
+<p>
+  The context file says in which file and on which line each text is used. Claude reads it to answer
+  «Where is this text used?» at once. Without it, Claude searches a copy of the code that the app
+  keeps on the reviewer's Mac. A text split over several lines in a template is found only through
+  the context file.
+</p>
+<p>For an Angular app, the pipeline can make it after each merge:</p>
+<ol class="tut">
+  <li>
+    <b>Add the script</b>
+    <p>
+      Download
+      <a href="https://github.com/SLOFT-DOO/translator-releases/releases/latest/download/make-context-file.mjs">make-context-file.mjs</a> and
+      put it in <code>.github/translation-check/</code>.
+    </p>
+  </li>
+  <li>
+    <b>Run it after <code>ng extract-i18n</code></b>
+    <pre><code>npx ng extract-i18n --format xlf2 --output-path dist/i18n-context
+node .github/translation-check/make-context-file.mjs dist/i18n-context/messages.xlf locale/context.json</code></pre>
+  </li>
+  <li>
+    <b>Commit the file</b>
+    <p>Commit <code>locale/context.json</code> with the source file.</p>
+  </li>
+</ol>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="glossary.html"><span>Previous</span>The glossary</a><a class="next" href="formats.html"><span>Next</span>File formats</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>

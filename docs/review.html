@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Review texts | Translation app docs">
+<meta property="og:description" content="Find the texts that need you, take or fix Claude's draft, and approve or flag each one. The app checks every text before it accepts an approval.">
+<meta property="og:image" content="../img/list.webp">
+<title>Review texts | Translation app docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Find the texts that need you, take or fix Claude's draft, and approve or flag each one. The app checks every text before it accepts an approval.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../img/icon.png" alt="" width="30" height="30">Translation app</a>
+  <nav aria-label="Main">
+    <a href="../index.html#features" class="hide-sm">Features</a>
+    <a href="../docs/index.html" aria-current="page">Docs</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases" class="hide-sm">Releases</a>
+    <button class="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" href="../docs/install.html">Download</a>
+  </nav>
+</div></header>
+<div class="wrap docs">
+<aside class="side" aria-label="Documentation"><button class="side-toggle" type="button" aria-expanded="false">Review texts <span aria-hidden="true">▾</span></button><div class="groups"><div><h4>Get started</h4><ul><li><a href="index.html">Overview</a></li><li><a href="install.html">Install & update</a></li><li><a href="connect.html">Connect to GitHub</a></li></ul></div><div><h4>Review</h4><ul><li><a href="claude.html">Drafts from Claude</a></li><li><a href="review.html" aria-current="page">Review texts</a></li><li><a href="upload.html">Upload your work</a></li><li><a href="glossary.html">The glossary</a></li></ul></div><div><h4>For developers</h4><ul><li><a href="set-up.html">Set up a repository</a></li><li><a href="formats.html">File formats</a></li><li><a href="statuses.html">Statuses & history</a></li></ul></div><div><h4>Help</h4><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div></div></aside>
+<main class="article" id="main">
+<header><h1>Review texts</h1><p>Find the texts that need you, take or fix Claude's draft, and approve or flag each one. The app checks every text before it accepts an approval.</p></header>
+<h2>Find the texts to review</h2>
+<ul>
+  <li>
+    The buttons above the list show one status: <span class="chip new">New</span>
+    <span class="chip draft">Draft</span> <span class="chip changed">Changed</span>
+    <span class="chip flagged">Flagged</span> or <span class="chip approved">Approved</span>.
+    <b>Not uploaded</b> shows your own work.
+  </li>
+  <li>
+    <b>By anyone</b> shows the texts that one person approved or flagged. <b>Changed</b> shows the
+    texts changed on the branch in the last 7, 30 or 90 days.
+  </li>
+  <li>The search finds a text by its ID, its English or its translation.</li>
+  <li>
+    <b>Export…</b> saves the texts of the list to Excel or CSV, with who changed them and when.
+  </li>
+</ul>
+<h2>Review each text</h2>
+<figure>
+  <img
+    src="../img/editor.webp"
+    width="2080"
+    height="1320"
+    alt="The editor beside the list: the English text, a glossary term, Claude's draft and the approve buttons"
+    class="shot"
+  />
+</figure>
+<ol class="tut">
+  <li>
+    <b>Click a text</b>
+    <p>
+      The editor opens on the right, with the English text, the glossary terms in it and Claude's
+      draft.
+    </p>
+  </li>
+  <li>
+    <b>Take the draft or write your own</b>
+    <p>Click <b>Use it</b> to take Claude's draft. Fix what you need.</p>
+  </li>
+  <li>
+    <b>Approve</b>
+    <p>
+      Click <b>Approve and next</b>, or press <kbd>⌘</kbd><kbd>↵</kbd>. The next text opens.
+      <kbd>⌥</kbd><kbd>↓</kbd> and <kbd>⌥</kbd><kbd>↑</kbd> go to the next or the previous text.
+    </p>
+  </li>
+  <li>
+    <b>Not sure yet? Save it</b>
+    <p><b>Save without approving</b> keeps your text for later.</p>
+  </li>
+  <li>
+    <b>Something wrong? Flag it</b>
+    <p>
+      For example, a problem in the English. Write a note in
+      <b>What is wrong with this text?</b> and click <b>Flag</b>. <b>Resolve flag</b> removes the
+      flag later.
+    </p>
+  </li>
+</ol>
+<h2>The checks</h2>
+<p>An error blocks the approval. A warning asks for a second look, and you can still approve.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Kind</th>
+        <th>Check</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Error</td>
+        <td>The translation is empty</td>
+      </tr>
+      <tr>
+        <td>Error</td>
+        <td>
+          A placeholder of the English text is missing, such as <code>{$NAME}</code>,
+          <code>{{count}}</code> or <code>%1$s</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Error</td>
+        <td>The translation has a placeholder the English text does not have</td>
+      </tr>
+      <tr>
+        <td>Error</td>
+        <td>A plural or select option is missing, such as <code>other {…}</code></td>
+      </tr>
+      <tr>
+        <td>Warning</td>
+        <td>A word the glossary forbids</td>
+      </tr>
+      <tr>
+        <td>Warning</td>
+        <td>The translation is the same as the English text</td>
+      </tr>
+      <tr>
+        <td>Warning</td>
+        <td>The translation is more than twice as long, and at least 20 characters longer</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p>
+  <b>History</b> shows who approved or flagged the text before. Your work stays on your Mac until
+  you upload it, also when you close the app.
+</p>
+
+<nav class="pager" aria-label="Pages"><a class="prev" href="claude.html"><span>Previous</span>Drafts from Claude</a><a class="next" href="upload.html"><span>Next</span>Upload your work</a></nav>
+</main>
+</div>
+<footer class="foot"><div class="wrap">
+  <span>Translation app 0.4.0, translation review for Mac by SLOFT.</span>
+  <nav aria-label="Footer">
+    <a href="../docs/index.html">Docs</a>
+    <a href="../docs/install.html">Install</a>
+    <a href="../docs/set-up.html">For developers</a>
+    <a href="../docs/troubleshooting.html">Help</a>
+    <a href="https://github.com/SLOFT-DOO/translator-releases/releases">Releases &amp; changelog</a>
+  </nav>
+</div></footer>
+</body>
+</html>
